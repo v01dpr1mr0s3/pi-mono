@@ -33,6 +33,12 @@ const OpenAIResponsesCompatSchema = Type.Object({
 
 const OpenAICompatSchema = Type.Union([OpenAICompletionsCompatSchema, OpenAIResponsesCompatSchema]);
 
+// Schema for OpenRouter routing preferences
+const OpenRouterRoutingSchema = Type.Object({
+	only: Type.Optional(Type.Array(Type.String())),
+	order: Type.Optional(Type.Array(Type.String())),
+});
+
 // Schema for custom model definition
 const ModelDefinitionSchema = Type.Object({
 	id: Type.String({ minLength: 1 }),
@@ -59,6 +65,7 @@ const ModelDefinitionSchema = Type.Object({
 	maxTokens: Type.Number(),
 	headers: Type.Optional(Type.Record(Type.String(), Type.String())),
 	compat: Type.Optional(OpenAICompatSchema),
+	openRouterRouting: Type.Optional(OpenRouterRoutingSchema),
 });
 
 const ProviderConfigSchema = Type.Object({
@@ -378,6 +385,7 @@ export class ModelRegistry {
 					maxTokens: modelDef.maxTokens,
 					headers,
 					compat: modelDef.compat,
+					openRouterRouting: modelDef.openRouterRouting,
 				} as Model<Api>);
 			}
 		}

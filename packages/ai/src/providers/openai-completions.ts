@@ -413,6 +413,11 @@ function buildParams(model: Model<"openai-completions">, context: Context, optio
 		params.reasoning_effort = options.reasoningEffort;
 	}
 
+	// OpenRouter provider routing preferences
+	if (model.baseUrl.includes("openrouter.ai") && model.openRouterRouting) {
+		(params as any).provider = model.openRouterRouting;
+	}
+
 	return params;
 }
 
